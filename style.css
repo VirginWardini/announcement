@@ -13,11 +13,14 @@ body {
     font-family: 'Poppins', sans-serif;
     color: #8f5b70;
     text-align: center;
+    overflow: hidden;
 }
 
 .welcome {
     padding: 30px;
     animation: fadeIn 1.2s ease;
+    position: relative;
+    z-index: 2;
 }
 
 h1 {
@@ -61,4 +64,52 @@ button:hover {
         opacity: 1;
         transform: translateY(0);
     }
+}
+
+/* Falling petals */
+.petal-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.petal {
+    position: absolute;
+    top: -30px;
+    width: 15px;
+    height: 20px;
+    border-radius: 100% 0 100% 0;
+    opacity: 0.85;
+    animation: petalFall linear forwards;
+}
+
+@keyframes petalFall {
+    0% {
+        transform: translateY(-30px) translateX(0) rotate(0deg);
+        opacity: 0.9;
+    }
+
+    50% {
+        transform: translateY(50vh) translateX(50px) rotate(180deg);
+    }
+
+    100% {
+        transform: translateY(110vh) translateX(-30px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* YES message */
+.yes-message {
+    display: none;
+    position: relative;
+    z-index: 11;
+    padding: 30px;
+    animation: fadeIn 1.2s ease;
+}
+
+.yes-message h1 {
+    color: #d66b91;
 }
